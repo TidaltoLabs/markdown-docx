@@ -1,0 +1,10 @@
+TidaltoLabs markdown-docx
+Copyright 2026 TidaltoLabs (https://github.com/TidaltoLabs)
+
+This product includes software developed at TidaltoLabs
+(https://github.com/TidaltoLabs/MorphDoc).
+
+External Runtime Notice:
+At runtime, @tidaltolabs/markdown-docx invokes an externally installed
+Pandoc CLI binary (licensed under GPL-2.0-or-later) via a separate child
+process and does not bundle Pandoc binaries in the npm distribution.

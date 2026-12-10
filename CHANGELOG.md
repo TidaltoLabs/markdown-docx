@@ -1,0 +1,14 @@
+# Changelog
+
+本文件记录 `@tidaltolabs/markdown-docx` 所有用户可感知的变更，格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
+
+## [0.1.0] - 2026-12-10
+
+### 新增
+
+- 从 `MorphDoc` 剥离并发布宿主无关的 Markdown 转高保真 Word (DOCX) 引擎包 `@tidaltolabs/markdown-docx`，提供 `.`、`./config`、`./theme`、`./engine`、`./browser` 及 `./assets/docx-media-filter.lua` 子路径导出。
+- `./config`：提供 `docxExportRequestSchema`、`docxStylePresetSchema`、`docxThemeStyleSchema`、`docxThemeManifestSchema`、`docxFontFaceSchema` 等完整 DOCX 配置与布局协议校验。
+- `./theme`：提供基于浏览器 DOM / 计算样式的 CSS Token 采集探针与 `normalizer` 主题样式映射引擎，支持 `auto` / `auto-with-overrides` / `explicit` 三种样式模式与缓存指纹。
+- `./engine`：提供动态 Reference Docx 构建、WOFF2/OTF/TTF 字体转 SFNT 与 ODTTF 混淆嵌入、页眉页脚与分节控制、文档结构与表格 OOXML 后处理、Pandoc `3.9.0.2` 进程管理与验收器。
+- `./browser`：提供通过最小渲染宿主接口 `DocxMediaRenderHost` 解耦的浏览器端图表/图片/表格列宽/文本行断采集引擎。
+- 在 `pandoc-runtime.json` 中补齐官方 `linux-arm64` Pandoc `3.9.0.2` 下载地址与 SHA-256 校验和。
