@@ -1,6 +1,6 @@
 {
   "name": "@tidaltolabs/markdown-docx",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "宿主无关的高保真 Markdown 转 Word (DOCX) 引擎：包含 OOXML 结构变换、CSS Token 主题归一化、字体嵌入与 Pandoc 运行时",
   "license": "Apache-2.0",
   "type": "module",
@@ -10,7 +10,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/TidaltoLabs/markdown-docx.git"
+    "url": "git+https://github.com/TidaltoLabs/markdown-docx.git"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -52,7 +52,7 @@
     "check": "pnpm run build && pnpm run typecheck && pnpm run test:coverage"
   },
   "dependencies": {
-    "@tidaltolabs/markdown-document": "0.1.1",
+    "@tidaltolabs/markdown-document": "^0.2.0",
     "@xmldom/xmldom": "0.9.10",
     "fflate": "0.8.3",
     "fontverter": "2.0.0",

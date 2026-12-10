@@ -2,6 +2,13 @@
 
 本文件记录 `@tidaltolabs/markdown-docx` 所有用户可感知的变更，格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [0.1.1] - 2026-12-11
+
+### 变更
+
+- 将核心依赖 `@tidaltolabs/markdown-document` 升级至 `^0.2.0`，使浏览器端共享统一的连续/分页双模式运行时，消除下游依赖树重复安装版本。
+- 规范 `package.json` 中的 `repository.url` 格式。
+
 ## [0.1.0] - 2026-12-10
 
 ### 新增
