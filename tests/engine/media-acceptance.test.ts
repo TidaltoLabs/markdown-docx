@@ -68,7 +68,7 @@ const expectation: DocxMediaAcceptanceExpectation = {
   items: [
     {
       id: "docx-media-1",
-      binding: "morphdoc-media:docx-media-1",
+      binding: "md-docx-media:docx-media-1",
       kind: "image",
       ordinal: 1,
       altText: "验收图片",
@@ -191,6 +191,12 @@ describe("DOCX 媒体 OOXML 门禁", () => {
     },
     {
       name: "内部绑定残留",
+      check: "alternative-text",
+      document: (value: string) =>
+        value.replace('title=""', 'title="md-docx-media:docx-media-1"')
+    },
+    {
+      name: "历史绑定前缀残留",
       check: "alternative-text",
       document: (value: string) =>
         value.replace('title=""', 'title="morphdoc-media:docx-media-1"')

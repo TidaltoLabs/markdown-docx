@@ -2,6 +2,11 @@
 
 本文件记录 `@tidaltolabs/markdown-docx` 所有用户可感知的变更，格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [0.7.0] - 2026-12-17
+
+- 复用 `@tidaltolabs/markdown-font-pack/inspector` 消除重复 SFNT 元数据解析；将内部临时目录与媒体绑定前缀泛化为 `md-docx-` / `md-docx-media:` 与 `MD_DOCX_*` 环境变量（Lua 过滤器与验收器向后兼容历史 `morphdoc` 前缀/变量）。
+- 对齐 L0/L1/L2 `0.7.0` 依赖并全生态锁步统一升版至 `0.7.0`。
+
 ## [0.6.0] - 2026-12-15
 
 ### 变更

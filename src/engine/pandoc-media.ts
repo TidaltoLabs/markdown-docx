@@ -41,7 +41,8 @@ export interface PreparedPandocMedia {
   documentLayout: DocxDocumentLayoutPlan;
 }
 
-export const DOCX_MEDIA_BINDING_PREFIX = "morphdoc-media:";
+export const DOCX_MEDIA_BINDING_PREFIX = "md-docx-media:";
+export const LEGACY_DOCX_MEDIA_BINDING_PREFIX = "morphdoc-media:";
 const EMUS_PER_CSS_PIXEL = 9_525;
 
 function pixelsToMillimeters(value: number) {

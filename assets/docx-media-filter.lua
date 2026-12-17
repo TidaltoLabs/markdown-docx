@@ -1,6 +1,6 @@
-local map_path = os.getenv("MORPHDOC_DOCX_MEDIA_MAP")
+local map_path = os.getenv("MD_DOCX_MEDIA_MAP") or os.getenv("MORPHDOC_DOCX_MEDIA_MAP")
 local structure_plan_path =
-  os.getenv("MORPHDOC_DOCX_STRUCTURE_PLAN")
+  os.getenv("MD_DOCX_STRUCTURE_PLAN") or os.getenv("MORPHDOC_DOCX_STRUCTURE_PLAN")
 
 if map_path == nil or map_path == "" then
   error("DOCX media map path is missing")

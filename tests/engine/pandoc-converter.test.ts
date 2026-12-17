@@ -127,15 +127,15 @@ describe("Pandoc DOCX 转换器", () => {
           "commonmark_x-yaml_metadata_block+pipe_tables+footnotes+task_lists+tex_math_dollars+raw_html"
         );
         expect(
-          options.env?.MORPHDOC_DOCX_MEDIA_MAP
+          options.env?.MD_DOCX_MEDIA_MAP
         ).toContain("media-map.json");
         expect(
-          options.env?.MORPHDOC_DOCX_STRUCTURE_PLAN
+          options.env?.MD_DOCX_STRUCTURE_PLAN
         ).toContain("structure-plan.json");
         const structurePlan = JSON.parse(
           await import("node:fs/promises").then(({ readFile }) =>
             readFile(
-              options.env!.MORPHDOC_DOCX_STRUCTURE_PLAN!,
+              options.env!.MD_DOCX_STRUCTURE_PLAN!,
               "utf8"
             )
           )

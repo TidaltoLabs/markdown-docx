@@ -67,7 +67,7 @@ describe("Pandoc DOCX 媒体映射", () => {
       "media/media-003.png"
     ]);
     expect(result.map.image[0]).toMatchObject({
-      binding: "morphdoc-media:docx-media-1",
+      binding: "md-docx-media:docx-media-1",
       path: "media/media-001.png",
       width: "101.600mm",
       height: "50.800mm"
@@ -76,7 +76,7 @@ describe("Pandoc DOCX 媒体映射", () => {
     expect(result.map.echarts).toHaveLength(1);
     expect(result.layout[0]).toMatchObject({
       id: "docx-media-1",
-      binding: "morphdoc-media:docx-media-1",
+      binding: "md-docx-media:docx-media-1",
       alignment: "center",
       widthEmu: 3_657_600,
       heightEmu: 1_828_800

@@ -44,10 +44,10 @@ const DEFAULT_CONVERSION_TIMEOUT_MS = 60_000;
 const MAXIMUM_PANDOC_STDOUT_BYTES = 1024 * 1024;
 const MAXIMUM_PANDOC_STDERR_BYTES = 64 * 1024;
 const DEFAULT_REFERENCE_CACHE_SIZE = 32;
-const temporaryDirectoryPrefix = "morphdoc-docx-";
-const mediaMapEnvironmentName = "MORPHDOC_DOCX_MEDIA_MAP";
+const temporaryDirectoryPrefix = "md-docx-";
+const mediaMapEnvironmentName = "MD_DOCX_MEDIA_MAP";
 const structurePlanEnvironmentName =
-  "MORPHDOC_DOCX_STRUCTURE_PLAN";
+  "MD_DOCX_STRUCTURE_PLAN";
 export function getDefaultLuaFilterUrl(): URL {
   return new URL("../../assets/docx-media-filter.lua", import.meta.url);
 }

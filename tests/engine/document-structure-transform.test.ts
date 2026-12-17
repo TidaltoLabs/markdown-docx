@@ -49,7 +49,7 @@ function generatedFixture() {
         `<w:r><w:rPr><w:rStyle w:val="OperatorTok"/></w:rPr><w:t>:</w:t></w:r>` +
         `<w:r><w:rPr><w:rStyle w:val="StringTok"/></w:rPr><w:t xml:space="preserve"> "POST"</w:t></w:r></w:p>` +
         `<w:p><w:pPr><w:pStyle w:val="FirstParagraph"/></w:pPr><w:r><w:drawing>` +
-        `<wp:inline xmlns:wp="${wordprocessingDrawing}"><wp:extent cx="100" cy="200"/><wp:docPr id="1" name="Picture" descr="Mermaid 图表 1" title="morphdoc-media:docx-media-1"/>` +
+        `<wp:inline xmlns:wp="${wordprocessingDrawing}"><wp:extent cx="100" cy="200"/><wp:docPr id="1" name="Picture" descr="Mermaid 图表 1" title="md-docx-media:docx-media-1"/>` +
         `<a:graphic xmlns:a="${drawing}"><a:graphicData uri="${picture}"><pic:pic xmlns:pic="${picture}"><pic:nvPicPr><pic:cNvPr id="0" name="image.png"/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdImage"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm rot="60000" flipH="1"><a:off x="0" y="0"/><a:ext cx="100" cy="200"/></a:xfrm></pic:spPr></pic:pic></a:graphicData></a:graphic>` +
         `</wp:inline></w:drawing></w:r></w:p>` +
         `<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/></w:tblPr><w:tblGrid><w:gridCol w:w="1000"/><w:gridCol w:w="2000"/></w:tblGrid><w:tr><w:trPr><w:tblHeader/></w:trPr><w:tc><w:tcPr/><w:p><w:r><w:t>A</w:t></w:r></w:p></w:tc><w:tc><w:tcPr/><w:p><w:r><w:t>B</w:t></w:r></w:p></w:tc></w:tr><w:tr><w:tc><w:tcPr/><w:p><w:r><w:t>C</w:t></w:r></w:p></w:tc><w:tc><w:tcPr/><w:p><w:r><w:t>单元格前</w:t></w:r><w:r><w:rPr><w:rStyle w:val="VerbatimChar"/></w:rPr><w:t>morphdoc_ic_c</w:t></w:r><w:r><w:t>单元格后</w:t></w:r></w:p></w:tc></w:tr></w:tbl>` +
@@ -263,7 +263,7 @@ const tokens: DocxThemeTokenSet = {
 const mediaLayout: PandocMediaLayoutItem[] = [
   {
     id: "docx-media-1",
-    binding: "morphdoc-media:docx-media-1",
+    binding: "md-docx-media:docx-media-1",
     kind: "mermaid",
     ordinal: 1,
     altText: "处理流程",
@@ -815,7 +815,7 @@ describe("生成 DOCX 结构收口", () => {
       'descr="处理流程" title=""'
     );
     expect(documentXml).toContain('<w:jc w:val="right"/>');
-    expect(documentXml).not.toContain("morphdoc-media:");
+    expect(documentXml).not.toContain("md-docx-media:");
     expect(documentXml).not.toContain('rot="60000"');
     expect(documentXml).not.toContain('flipH="1"');
   });
@@ -826,7 +826,7 @@ describe("生成 DOCX 结构收口", () => {
         generatedFixture(),
         plan,
         tokens,
-        [{ ...mediaLayout[0]!, binding: "morphdoc-media:missing" }]
+        [{ ...mediaLayout[0]!, binding: "md-docx-media:missing" }]
       )
     ).toThrow("稳定绑定");
 

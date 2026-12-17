@@ -10,6 +10,8 @@ import {
   type XmlElement
 } from "./ooxml.js";
 import {
+  DOCX_MEDIA_BINDING_PREFIX,
+  LEGACY_DOCX_MEDIA_BINDING_PREFIX,
   preparePandocMedia,
   type PandocMediaLayoutItem
 } from "./pandoc-media.js";
@@ -347,11 +349,11 @@ export function inspectDocxMediaAcceptance(
     ) {
       fail(id, "aspect-lock", `${item.id} 未锁定宽高比`);
     }
+    const imageTitle = documentProperties.getAttribute("title") ?? "";
     if (
       documentProperties.getAttribute("descr") !== item.altText ||
-      (documentProperties.getAttribute("title") ?? "").includes(
-        "morphdoc-media:"
-      )
+      imageTitle.includes(DOCX_MEDIA_BINDING_PREFIX) ||
+      imageTitle.includes(LEGACY_DOCX_MEDIA_BINDING_PREFIX)
     ) {
       fail(id, "alternative-text", `${item.id} 的替代文本或标题无效`);
     }
