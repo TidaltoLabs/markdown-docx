@@ -2,6 +2,10 @@
 
 本文件记录 `@tidaltolabs/markdown-docx` 所有用户可感知的变更，格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [0.7.2] - 2026-12-17
+
+- 同步对齐 L0/L1/L2 生态依赖至 `0.7.2` 并随 `markdown-kit` 全生态锁步升版至 `0.7.2`。
+
 ## [0.7.1] - 2026-12-17
 
 - 同步对齐 L0/L1/L2 生态依赖并随 `markdown-kit` 全生态锁步升版至 `0.7.1`。
