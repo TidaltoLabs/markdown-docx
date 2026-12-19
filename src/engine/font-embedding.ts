@@ -35,7 +35,7 @@ export interface DocxFontSource {
   source: string;
   weight: number;
   style: DocxFontStyle;
-  license: string;
+  license?: string | undefined;
   content: Uint8Array;
 }
 

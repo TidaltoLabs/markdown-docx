@@ -2,6 +2,11 @@
 
 本文件记录 `@tidaltolabs/markdown-docx` 所有用户可感知的变更，格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [0.8.1] - 2026-12-19
+
+- `DocxFontSource.license` 放宽为可选 `string | undefined`，与 `@tidaltolabs/markdown-document/node` 新增的 `ResolvedThemeFontAsset` 在 `exactOptionalPropertyTypes: true` 下 100% 结构兼容。
+- 全 14 仓锁步对齐 `v0.8.1`。
+
 ## [0.8.0] - 2026-12-19
 
 ### 新增
