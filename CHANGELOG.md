@@ -2,6 +2,15 @@
 
 本文件记录 `@tidaltolabs/markdown-docx` 所有用户可感知的变更，格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [0.8.0] - 2026-12-19
+
+### 新增
+- `./engine` 新增 `readDocxPngDimensions`、`computeDocxContentDimensions`、`validateAndPackDocxMediaCaptures` 与 `buildPreparedDocxMedia`（兼容数组与 `Map` 输入，附加 Zod 错误摘要与边距正值防卫）。
+- `./theme`（及根入口）新增 `createExplicitDocxThemeStyleSnapshot` 与 `DocxThemeTokenCoordinator`，统一协调 `explicit` 与浏览器采集双模式与指纹缓存。
+
+### 修复
+- `DocxThemeStyleSnapshotCache.invalidate()` 新增代际计数器，防止 in-flight 旧快照在失效后写回缓存。
+
 ## [0.7.4] - 2026-12-18
 
 - 补齐 `"sideEffects": false` 声明，对齐全生态 L0/L1/L2 依赖（`markdown-document`、`markdown-font-pack`、`paging-engine`、`markdown-theme-assets`）至 `0.7.4` 并全生态锁步升版至 `0.7.4`。

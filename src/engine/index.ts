@@ -4,6 +4,7 @@ export * from "./font-embedding.js";
 export * from "./font-package-transform.js";
 export * from "./header-footer-transform.js";
 export * from "./media-acceptance.js";
+export * from "./media-preparation.js";
 export * from "./ooxml.js";
 export * from "./page-decoration-acceptance.js";
 export * from "./pandoc-process.js";

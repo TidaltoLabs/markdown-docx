@@ -1,6 +1,6 @@
 {
   "name": "@tidaltolabs/markdown-docx",
-  "version": "0.7.4",
+  "version": "0.8.0",
   "description": "宿主无关的高保真 Markdown 转 Word (DOCX) 引擎：包含 OOXML 结构变换、CSS Token 主题归一化、字体嵌入与 Pandoc 运行时",
   "license": "Apache-2.0",
   "type": "module",
@@ -53,15 +53,15 @@
     "check": "pnpm run build && pnpm run typecheck && pnpm run test:coverage"
   },
   "dependencies": {
-    "@tidaltolabs/markdown-document": "^0.7.4",
-    "@tidaltolabs/markdown-font-pack": "0.7.4",
+    "@tidaltolabs/markdown-document": "0.8.0",
+    "@tidaltolabs/markdown-font-pack": "0.8.0",
     "@xmldom/xmldom": "0.9.10",
     "fflate": "0.8.3",
     "fontverter": "2.0.0",
     "zod": "^4.3.6"
   },
   "peerDependencies": {
-    "@tidaltolabs/paging-engine": "0.7.4"
+    "@tidaltolabs/paging-engine": "0.8.0"
   },
   "peerDependenciesMeta": {
     "@tidaltolabs/paging-engine": {
@@ -69,8 +69,8 @@
     }
   },
   "devDependencies": {
-    "@tidaltolabs/markdown-theme-assets": "0.7.4",
-    "@tidaltolabs/paging-engine": "0.7.4",
+    "@tidaltolabs/markdown-theme-assets": "0.8.0",
+    "@tidaltolabs/paging-engine": "0.8.0",
     "@types/node": "^24.10.0",
     "@vitest/coverage-v8": "^4.1.9",
     "happy-dom": "20.11.1",

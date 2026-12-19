@@ -39,6 +39,8 @@ export class DocxThemeStyleSnapshotCache {
     new Map<string, DocxThemeStyleSnapshot>();
   private readonly pending =
     new Map<string, Promise<DocxThemeStyleSnapshot>>();
+  private globalGeneration = 0;
+  private readonly themeGenerations = new Map<string, number>();
 
   constructor(
     private readonly adapter: DocxThemeStyleCaptureAdapter,
@@ -69,15 +71,25 @@ export class DocxThemeStyleSnapshotCache {
     }
     let operation = this.pending.get(key);
     if (!operation) {
+      const startGlobalGen = this.globalGeneration;
+      const startThemeGen = this.themeGenerations.get(request.themeId) ?? 0;
       operation = this.adapter
         .captureThemeStyle(request)
         .then((snapshot) => {
-          this.entries.set(key, snapshot);
-          this.trim();
+          // 仅当捕获期间未发生 invalidate 时才写回缓存，防止陈旧结果覆盖
+          if (
+            this.globalGeneration === startGlobalGen &&
+            (this.themeGenerations.get(request.themeId) ?? 0) === startThemeGen
+          ) {
+            this.entries.set(key, snapshot);
+            this.trim();
+          }
           return snapshot;
         })
         .finally(() => {
-          this.pending.delete(key);
+          if (this.pending.get(key) === operation) {
+            this.pending.delete(key);
+          }
         });
       this.pending.set(key, operation);
     }
@@ -86,12 +98,21 @@ export class DocxThemeStyleSnapshotCache {
 
   invalidate(themeId?: string) {
     if (!themeId) {
+      this.globalGeneration += 1;
       this.entries.clear();
+      this.pending.clear();
       return;
     }
+    this.themeGenerations.set(themeId, (this.themeGenerations.get(themeId) ?? 0) + 1);
     for (const [key, snapshot] of this.entries) {
       if (snapshot.themeId === themeId) {
         this.entries.delete(key);
+      }
+    }
+    const prefix = `${themeId}:`;
+    for (const key of this.pending.keys()) {
+      if (key.startsWith(prefix)) {
+        this.pending.delete(key);
       }
     }
   }

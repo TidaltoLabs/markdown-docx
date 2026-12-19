@@ -6,6 +6,7 @@ export * from "./normalizer.js";
 export * from "./probe.js";
 export * from "./runtime.js";
 export * from "./snapshot-cache.js";
+export * from "./token-coordinator.js";
 export * from "./slots.js";
 export * from "./snapshot.js";
 export * from "./tokens.js";
