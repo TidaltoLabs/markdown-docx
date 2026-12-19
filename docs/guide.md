@@ -1,6 +1,6 @@
 # markdown-docx 使用指南
 
-本指南介绍 `@tidaltolabs/markdown-docx`（`0.1.1`）如何通过“浏览器样式探针 -> 样式 Token 归一化 -> 动态 `reference.docx` -> Pandoc Lua Filter -> OOXML 结构与字体嵌入后处理”链路将复杂 Markdown 与 ECharts/Mermaid 高保真输出为 `.docx`。
+本指南介绍 `@tidaltolabs/markdown-docx`（`0.8.1`）如何通过“浏览器样式探针 -> 样式 Token 归一化 -> 动态 `reference.docx` -> Pandoc Lua Filter -> OOXML 结构与字体嵌入后处理”链路将复杂 Markdown 与 ECharts/Mermaid 高保真输出为 `.docx`。
 
 ---
 

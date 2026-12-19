@@ -4,7 +4,7 @@
 [![npm version](https://img.shields.io/npm/v/%40tidaltolabs%2Fmarkdown-docx)](https://www.npmjs.com/package/@tidaltolabs/markdown-docx)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-面向结构化 Markdown 文档的高保真 Word（`.docx`）转换核心引擎（当前版本 `0.1.1`）：集成 DOCX 协议安全校验、CSS 主题样式 Token 采集与归一化、动态 `reference.docx` 生成、OOXML XML 精细后处理、TrueType 字体混淆嵌入与 Pandoc `3.9.0.2` 受控运行时管理。
+面向结构化 Markdown 文档的高保真 Word（`.docx`）转换核心引擎（当前锁步版本 `0.8.1`）：集成 DOCX 协议安全校验、CSS 主题样式 Token 采集与归一化、动态 `reference.docx` 生成、OOXML XML 精细后处理、TrueType 字体混淆嵌入与 Pandoc `3.9.0.2` 受控运行时管理。
 
 ## 多子路径架构
 
@@ -29,9 +29,9 @@ flowchart TB
 ## 安装
 
 ```bash
-pnpm add @tidaltolabs/markdown-docx@0.1.1 @tidaltolabs/markdown-document@0.2.0
+pnpm add @tidaltolabs/markdown-docx@^0.8.1 @tidaltolabs/markdown-document@^0.8.1
 # 如需在浏览器帧中使用 ./browser 几何与媒体采集，一并安装当前精确兼容 peer：
-pnpm add @tidaltolabs/paging-engine@0.2.2
+pnpm add @tidaltolabs/paging-engine@^0.8.1
 ```
 
 **外部 Pandoc 运行时要求**：本包不含 Pandoc 二进制（Pandoc 采用 `GPL-2.0-or-later`）。Node.js 调用 `./engine` 执行真实转换时，系统需预装 **`pandoc 3.9.0.2`**（或通过 `DOCX_PANDOC_PATH` 环境变量/容器镜像 `ghcr.io/tidaltolabs/morphdoc-server:full` 提供）。

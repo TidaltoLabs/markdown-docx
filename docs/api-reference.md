@@ -1,6 +1,6 @@
 # markdown-docx 完整 API 与参数参考
 
-本文档汇总 `@tidaltolabs/markdown-docx@0.1.1` 各子入口的核心常量阈值、Schema、类与转换后处理函数。
+本文档汇总 `@tidaltolabs/markdown-docx@0.8.1` 各子入口的核心常量阈值、Schema、类与转换后处理函数（`0.8.1` 中 `DocxFontSource.license` 为可选 `string | undefined`）。
 
 ---
 
