@@ -13,7 +13,8 @@ import os from "node:os";
 import path from "node:path";
 import { performance } from "node:perf_hooks";
 import { type ExportConfig, type MarkdownDocumentMetadata, type SemanticDocumentModel } from "@tidaltolabs/markdown-document/config";
-import { MAXIMUM_DOCX_OUTPUT_BYTES, type DocxExportErrorCode, type PreparedDocxMedia, type ThemeManifest } from "../config/index.js";
+import { prepareMarkdownForDocxHtml } from "@tidaltolabs/markdown-html/docx";
+import { MAXIMUM_DOCX_OUTPUT_BYTES, type DocxExportErrorCode, type DocxHtmlMode, type PreparedDocxMedia, type ThemeManifest } from "../config/index.js";
 import type { DocxThemeTokenSet } from "../theme/index.js";
 import {
   createDynamicReferenceCacheKey,
@@ -48,6 +49,8 @@ const temporaryDirectoryPrefix = "md-docx-";
 const mediaMapEnvironmentName = "MD_DOCX_MEDIA_MAP";
 const structurePlanEnvironmentName =
   "MD_DOCX_STRUCTURE_PLAN";
+const htmlModeEnvironmentName = "MD_DOCX_HTML_MODE";
+const htmlSnapshotClassEnvironmentName = "MD_DOCX_HTML_SNAPSHOT_CLASS";
 export function getDefaultLuaFilterUrl(): URL {
   return new URL("../../assets/docx-media-filter.lua", import.meta.url);
 }
@@ -70,6 +73,8 @@ export interface PandocDocxConversionInput {
   metadata: MarkdownDocumentMetadata;
   semanticDocument: SemanticDocumentModel;
   media: PreparedDocxMedia;
+  /** HTML 分层混合路由模式（默认 `"auto"`） */
+  htmlMode?: DocxHtmlMode | undefined;
 }
 
 export interface PandocDocxConversionTimings {
@@ -248,8 +253,24 @@ export class PandocDocxConverter {
     let preparedMedia;
     let structurePlan;
     let preparedFonts;
+    const htmlMode: DocxHtmlMode = input.htmlMode ?? "auto";
+    // 每次转换生成请求级唯一快照围栏标识，彻底阻断用户原文伪造快照围栏注入
+    const snapshotFenceLang = `md-docx-html-snapshot-${randomUUID().replaceAll("-", "").slice(0, 12)}`;
+    let pandocMarkdown = input.markdown;
     try {
       preparedMedia = preparePandocMedia(input.media);
+      if (htmlMode !== "raw-text") {
+        const preparedHtml = prepareMarkdownForDocxHtml(input.markdown, {
+          htmlMode,
+          snapshotFenceLang
+        });
+        if (preparedHtml.snapshotBlocks.length !== preparedMedia.map.html.length) {
+          throw new Error(
+            `DOCX HTML 快照数量不匹配：预处理识别 ${preparedHtml.snapshotBlocks.length} 个，媒体捕获提供 ${preparedMedia.map.html.length} 个`
+          );
+        }
+        pandocMarkdown = preparedHtml.pandocMarkdown;
+      }
       preparedFonts = await prepareDocxFonts(input.fonts);
       structurePlan = createPandocStructurePlan(
         input.semanticDocument,
@@ -302,7 +323,7 @@ export class PandocDocxConverter {
         mkdir(paths.dataDirectory)
       ]);
       await Promise.all([
-        writeFile(paths.markdown, input.markdown, "utf8"),
+        writeFile(paths.markdown, pandocMarkdown, "utf8"),
         writeFile(paths.reference, reference.content),
         writeFile(paths.luaFilter, filterContent),
         writeFile(
@@ -340,7 +361,9 @@ export class PandocDocxConverter {
           env: {
             ...(this.options.environment ?? process.env),
             [mediaMapEnvironmentName]: paths.mediaMap,
-            [structurePlanEnvironmentName]: paths.structurePlan
+            [structurePlanEnvironmentName]: paths.structurePlan,
+            [htmlModeEnvironmentName]: htmlMode,
+            [htmlSnapshotClassEnvironmentName]: snapshotFenceLang
           },
           timeoutMs: this.timeoutMs,
           maxStdoutBytes: MAXIMUM_PANDOC_STDOUT_BYTES,

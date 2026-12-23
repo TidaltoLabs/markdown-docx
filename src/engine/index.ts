@@ -22,3 +22,11 @@ export * from "./styles-transform.js";
 export * from "./token-style-map.js";
 export * from "./validator.js";
 export * from "./word-font-metadata.js";
+export {
+  DOCX_HTML_SNAPSHOT_FENCE_LANG,
+  prepareMarkdownForDocxHtml,
+  type DocxHtmlSnapshotBlock,
+  type DocxHtmlSnapshotReason,
+  type PrepareMarkdownForDocxHtmlOptions,
+  type PreparedDocxHtmlMarkdown
+} from "@tidaltolabs/markdown-html/docx";

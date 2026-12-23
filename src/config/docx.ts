@@ -34,6 +34,14 @@ export type DocxSourceResource = z.infer<
   typeof docxSourceResourceSchema
 >;
 
+export const docxHtmlModeSchema = z.enum([
+  "auto",
+  "snapshot",
+  "raw-text"
+]);
+
+export type DocxHtmlMode = z.infer<typeof docxHtmlModeSchema>;
+
 export const docxExportRequestSchema = z.object({
   markdown: z.string().max(MAXIMUM_DOCX_MARKDOWN_LENGTH),
   fileName: z
@@ -45,7 +53,8 @@ export const docxExportRequestSchema = z.object({
     .array(docxSourceResourceSchema)
     .max(MAXIMUM_DOCX_RESOURCE_COUNT)
     .default([]),
-  exportConfig: exportConfigSchema
+  exportConfig: exportConfigSchema,
+  htmlMode: docxHtmlModeSchema.default("auto")
 });
 
 export type DocxExportRequest = z.infer<
@@ -92,7 +101,8 @@ export type DocxCapability = z.infer<typeof docxCapabilitySchema>;
 export const docxMediaKindSchema = z.enum([
   "image",
   "mermaid",
-  "echarts"
+  "echarts",
+  "html"
 ]);
 
 export type DocxMediaKind = z.infer<typeof docxMediaKindSchema>;

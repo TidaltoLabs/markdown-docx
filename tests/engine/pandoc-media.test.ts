@@ -57,14 +57,16 @@ describe("Pandoc DOCX 媒体映射", () => {
       prepared([
         resource("image", 1, 1),
         resource("mermaid", 2, 1),
-        resource("echarts", 3, 1)
+        resource("echarts", 3, 1),
+        resource("html", 4, 1)
       ])
     );
 
     expect(result.files.map((item) => item.relativePath)).toEqual([
       "media/media-001.png",
       "media/media-002.png",
-      "media/media-003.png"
+      "media/media-003.png",
+      "media/media-004.png"
     ]);
     expect(result.map.image[0]).toMatchObject({
       binding: "md-docx-media:docx-media-1",
@@ -74,6 +76,7 @@ describe("Pandoc DOCX 媒体映射", () => {
     });
     expect(result.map.mermaid).toHaveLength(1);
     expect(result.map.echarts).toHaveLength(1);
+    expect(result.map.html).toHaveLength(1);
     expect(result.layout[0]).toMatchObject({
       id: "docx-media-1",
       binding: "md-docx-media:docx-media-1",

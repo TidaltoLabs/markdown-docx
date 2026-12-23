@@ -2,6 +2,19 @@
 
 本文件记录 `@tidaltolabs/markdown-docx` 所有用户可感知的变更，格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [0.9.0] - 2026-12-23
+
+### 新增
+- 实现方案 C 分级混合 HTML→DOCX 路由，并在 `docxExportRequestSchema` 与 `PandocDocxConverter` 中暴露 `htmlMode` 开关（`"auto" | "snapshot" | "raw-text"`，默认 `"auto"`）。
+- `DocxMediaKind` 与 `docx-media-runtime.ts` / `pandoc-media.ts` 扩展 `"html"` 快照类型，针对富布局、显式渲染围栏、内联 SVG、GitHub README 徽章头及含 `<img>` 表格输出 300 DPI PNG 快照；快照后代严格排除出分页几何与表格几何采集（含 `collectPagedDocxTableGeometries`）。
+- 引入按请求随机化的 `snapshotFenceLang` / `MD_DOCX_HTML_SNAPSHOT_CLASS`，将用户伪造的保留围栏降级为纯文本代码围栏，防止伪造快照注入。
+- `assets/docx-media-filter.lua` 完整支持三种 `htmlMode` 模式：Class C 保留原生代码块，Class A 渲染高清快照，Class B 语义 HTML 经 `pandoc.read(..., "html")` 与内联 HTML 栈递归转换输出为原生可编辑 Word 表格、段落与行内样式。
+- `src/engine/index.ts` 复用导出 `prepareMarkdownForDocxHtml` 等路由工具（去重 `DocxHtmlMode` 类型导出）。
+- 新增 `tests/engine/html-routing-docx.test.ts` 与 `tests/engine/deep-docx-html-gate.test.ts`（5 道深度 OOXML 验收门禁：三模式矩阵、分页/连续 DOM 隔离、伪造围栏与 `javascript:` 链接红队、含图表格升级及 30 行长表格）。
+
+### 变更
+- 锁步对齐全部 L0/L1/L2 `@tidaltolabs/*@0.9.0` 依赖（含新增 `@tidaltolabs/markdown-html@0.9.0` 与升级 `@tidaltolabs/markdown-document@0.9.0`）。
+
 ## [0.8.2] - 2026-12-19
 
 ### 变更

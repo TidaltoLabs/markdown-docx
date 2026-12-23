@@ -48,7 +48,15 @@ function finitePositive(value: number, fallback: number) {
   return Number.isFinite(value) && value > 0 ? value : fallback;
 }
 
+function isInsideHtmlSnapshot(element: Element): boolean {
+  const snapshotHost = element.closest("[data-md-docx-html-snapshot]");
+  return snapshotHost !== null && snapshotHost !== element;
+}
+
 function getMediaKind(element: Element): DocxMediaKind {
+  if (element.hasAttribute("data-md-docx-html-snapshot")) {
+    return "html";
+  }
   if (element.matches("img.md-document-image")) {
     return "image";
   }
@@ -83,6 +91,13 @@ function getAltText(
       ?.trim();
   if (labelled) {
     return labelled;
+  }
+  if (kind === "html") {
+    const snapshotAlt = element.getAttribute("data-md-docx-html-alt")?.trim();
+    if (snapshotAlt) {
+      return snapshotAlt;
+    }
+    return `HTML 视觉区块 ${kindOrdinal}`;
   }
   return kind === "echarts"
     ? `ECharts 图表 ${kindOrdinal}`
@@ -340,7 +355,7 @@ export function collectDocxTextBlockLayouts(
   const candidates = Array.from(
     article.querySelectorAll<HTMLElement>(DOCX_TEXT_BLOCK_SELECTOR)
   ).filter((element) => {
-    if (element.closest('[data-semantic-region="cover"], pre')) {
+    if (element.closest('[data-semantic-region="cover"], pre, [data-md-docx-html-snapshot]')) {
       return false;
     }
     if (element.querySelector("br")) {
@@ -473,7 +488,9 @@ export function collectDocxListItemLayouts(
   article: HTMLElement
 ): DocxListItemLayout[] {
   const articleLeft = article.getBoundingClientRect().left;
-  return Array.from(article.querySelectorAll<HTMLLIElement>("li")).flatMap(
+  return Array.from(article.querySelectorAll<HTMLLIElement>("li"))
+    .filter((item) => !item.closest("[data-md-docx-html-snapshot]"))
+    .flatMap(
     (item, index) => {
       const range = document.createRange();
       const characters = listItemCharacters(item);
@@ -604,7 +621,7 @@ export function collectDocxEmojiRunLayouts(
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     const text = (node.textContent ?? "").normalize("NFC").trim();
     const parent = node.parentElement;
-    if (!text || !parent || !EMOJI_ONLY_TEXT.test(text)) {
+    if (!text || !parent || parent.closest("[data-md-docx-html-snapshot]") || !EMOJI_ONLY_TEXT.test(text)) {
       continue;
     }
     const color = sampledEmojiColor(text, getComputedStyle(parent));
@@ -623,7 +640,7 @@ export function collectDocxInlineCodeLayouts(
     article.querySelectorAll<HTMLElement>("code")
   ).filter(
     (element) =>
-      !element.closest("pre, .md-code-pagination-chunk")
+      !element.closest("pre, .md-code-pagination-chunk, [data-md-docx-html-snapshot]")
   ).flatMap((element, index) => {
     const text = (element.textContent ?? "").normalize("NFKC");
     if (!text) {
@@ -676,7 +693,9 @@ export function collectDocxDocumentLayoutPlan(
   );
   const tables = Array.from(
     article.querySelectorAll<HTMLTableElement>("table")
-  ).map((table, index): DocxTableLayout => {
+  )
+    .filter((table) => !table.closest("[data-md-docx-html-snapshot]"))
+    .map((table, index): DocxTableLayout => {
     const rect = table.getBoundingClientRect();
     const width = finitePositive(rect.width, contentWidth);
     const columnWidths = collectTableColumnWidths(table, rect);
@@ -730,6 +749,9 @@ export function collectPagedDocxTableGeometries(
   for (const table of root.querySelectorAll<HTMLTableElement>(
     ".pagedjs_pages table"
   )) {
+    if (table.closest("[data-md-docx-html-snapshot]")) {
+      continue;
+    }
     const reference = table.dataset.ref ??
       `__anonymous_table_${anonymousTableIndex += 1}`;
     const tables = tablesByReference.get(reference) ?? [];
@@ -831,12 +853,13 @@ export function collectDocxMediaCaptureTargets(
   const candidates = Array.from(
     article.querySelectorAll<HTMLElement | SVGSVGElement>(
       [
+        "[data-md-docx-html-snapshot]",
         "img.md-document-image",
         ".mermaid:not(.mermaid-error) svg",
         ".md-echarts:not(.md-echarts-error) .md-echarts-host svg"
       ].join(",")
     )
-  );
+  ).filter((element) => !isInsideHtmlSnapshot(element));
   if (candidates.length > MAXIMUM_DOCX_MEDIA_COUNT) {
     throw new Error(
       `DOCX 媒体数量不能超过 ${MAXIMUM_DOCX_MEDIA_COUNT}`
@@ -846,7 +869,8 @@ export function collectDocxMediaCaptureTargets(
   const kindOrdinals: Record<DocxMediaKind, number> = {
     image: 0,
     mermaid: 0,
-    echarts: 0
+    echarts: 0,
+    html: 0
   };
   return candidates.map((element, index): DocxMediaCaptureTarget => {
     const kind = getMediaKind(element);

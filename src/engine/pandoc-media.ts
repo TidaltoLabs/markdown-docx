@@ -27,6 +27,7 @@ export interface PandocMediaMap {
   image: PandocMediaMapItem[];
   mermaid: PandocMediaMapItem[];
   echarts: PandocMediaMapItem[];
+  html: PandocMediaMapItem[];
 }
 
 export interface PandocMediaFile {
@@ -99,7 +100,8 @@ export function preparePandocMedia(
   const map: PandocMediaMap = {
     image: [],
     mermaid: [],
-    echarts: []
+    echarts: [],
+    html: []
   };
   const files: PandocMediaFile[] = [];
   const layout: PandocMediaLayoutItem[] = [];
@@ -108,7 +110,8 @@ export function preparePandocMedia(
   const kindCounts: Record<DocxMediaKind, number> = {
     image: 0,
     mermaid: 0,
-    echarts: 0
+    echarts: 0,
+    html: 0
   };
   for (const [index, resource] of media.resources.entries()) {
     if (ids.has(resource.id)) {
