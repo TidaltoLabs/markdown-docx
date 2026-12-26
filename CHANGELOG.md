@@ -2,6 +2,11 @@
 
 本文件记录 `@tidaltolabs/markdown-docx` 所有用户可感知的变更，格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [0.9.1] - 2026-12-26
+
+### 变更
+- 随 `markdown-kit v0.9.1` 全 15 仓严格锁步对齐发布（对齐 `@tidaltolabs/markdown-document@0.9.1`、`@tidaltolabs/markdown-html@0.9.1`、`@tidaltolabs/markdown-font-pack@0.9.1`、`@tidaltolabs/paging-engine@0.9.1` 与 `@tidaltolabs/markdown-theme-assets@0.9.1`，无功能行为变更）。
+
 ## [0.9.0] - 2026-12-23
 
 ### 新增
